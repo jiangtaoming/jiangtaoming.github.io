@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>个人主页 — 材料科学 · 游戏 · 创新</title>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+		<style>
+			:root{
+				--bg1:#0b0f17; --bg2:#0f1724; --accent:#7c5cff; --glass:rgba(255,255,255,0.04);
+				--muted:#9aa4b2; --glass-2:rgba(255,255,255,0.03);
+			}
+			*{box-sizing:border-box}
+			html,body{height:100%}
+			body{
+				margin:0;font-family:Inter, "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+				color:#e6eef8;background:radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.08), transparent), linear-gradient(180deg,var(--bg1),var(--bg2));
+				-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-y:auto;
+			}
+
+			/* animated nebula */
+			.sky{position:fixed;inset:0;pointer-events:none;z-index:0;mix-blend-mode:screen;opacity:0.9}
+			.neb{position:absolute;inset:-20% -10% -20% -10%;background:radial-gradient(circle at 30% 30%, rgba(124,92,255,0.12), transparent 8%), radial-gradient(circle at 80% 70%, rgba(0,210,255,0.06), transparent 12%);filter:blur(60px);animation:drift 18s linear infinite}
+			@keyframes drift{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-40px) rotate(3deg)}100%{transform:translateY(0) rotate(0)}}
+
+			.wrap{position:relative;z-index:1;max-width:1100px;margin:48px auto;padding:36px}
+
+			header.hero{display:flex;align-items:center;gap:28px;padding:28px;border-radius:14px;background:linear-gradient(180deg,var(--glass),var(--glass-2));box-shadow:0 8px 40px rgba(2,6,23,0.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.04)}
+			.avatar{width:120px;height:120px;border-radius:14px;flex:0 0 120px;background:linear-gradient(135deg,var(--accent),#00d2ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:32px;box-shadow:0 8px 30px rgba(124,92,255,0.12)}
+			.intro{flex:1}
+			.intro h1{margin:0;font-size:28px;letter-spacing:0.6px}
+			.tag{color:var(--muted);margin-top:6px}
+			.hero-meta{display:flex;gap:12px;margin-top:12px;align-items:center}
+			.pill{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;color:var(--muted);font-size:13px}
+
+			main{margin-top:28px;display:grid;grid-template-columns:1fr;gap:18px}
+			.card{padding:22px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 24px rgba(2,6,23,0.45);opacity:0;transform:translateY(12px);transition:all .6s cubic-bezier(.16,.8,.3,1)}
+			.card.show{opacity:1;transform:none}
+			.card h2{margin:0 0 12px 0;font-size:18px}
+			.about p{color:var(--muted);line-height:1.6}
+
+			.materials .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+			.skill{padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(124,92,255,0.06), transparent);}
+			.progress{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+			.progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#00d2ff);width:0;transition:width .9s cubic-bezier(.2,.9,.3,1)}
+
+			.gaming .score{display:flex;align-items:center;gap:14px}
+			.score .big{font-size:44px;font-weight:800;color:var(--accent)}
+			.game-copy{color:var(--muted)}
+			.taunt{margin-top:12px;color:#ffd1d1;font-weight:600}
+
+			.future .plan{display:flex;gap:12px;align-items:center}
+			.btn{display:inline-flex;align-items:center;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#00d2ff);color:white;text-decoration:none;font-weight:600}
+
+			footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+
+			/* responsive */
+			@media (max-width:800px){.materials .grid{grid-template-columns:1fr}.intro h1{font-size:20px}.avatar{width:88px;height:88px;font-size:26px}}
+		</style>
+	</head>
+	<body>
+		<div class="sky"><div class="neb"></div></div>
+		<div class="wrap">
+			<header class="hero card show">
+				<div class="avatar">JM</div>
+				<div class="intro">
+					<h1>蒋涛涛 · 材料科学本科生</h1>
+					<div class="tag">精通材料科学与工程 · 热爱创新 · 王者荣耀元歌 2300 分</div>
+					<div class="hero-meta">
+						<div class="pill">热血阳光的大学生形象</div>
+						<div class="pill">科研严谨 · 工程思维</div>
+						<div class="pill">游戏策略与数理直觉</div>
+					</div>
+				</div>
+			</header>
+
+			<main>
+				<section id="about" class="card about">
+					<h2>关于我 · About Me</h2>
+					<p>你好，我是一个充满朝气与行动力的大学本科生，专注于材料科学与工程方向。喜欢用工程思维解决实际问题，热衷将科研转化为产品化落地。平时喜欢运动、社交，喜欢在团队里担任推动者角色。</p>
+				</section>
+
+				<section id="materials" class="card materials">
+					<h2>学术与材料工程 · Materials Science</h2>
+					<div class="grid">
+						<div class="skill">
+							<strong>研究方向</strong>
+							<p class="game-copy">功能材料、界面工程、能源材料的制备与表征。注重实验设计、热处理和界面相互作用。</p>
+							<div class="progress" data-target="90"><i></i></div>
+						</div>
+						<div class="skill">
+							<strong>技能与工具</strong>
+							<p class="game-copy">XRD、SEM、TEM、热分析、材料建模与 Python 数据处理。</p>
+							<div class="progress" data-target="80"><i></i></div>
+						</div>
+					</div>
+				</section>
+
+				<section id="gaming" class="card gaming">
+					<h2>游戏生涯 · Gaming</h2>
+					<div class="score">
+						<div>
+							<div class="big" id="mmr">0</div>
+							<div class="game-copy">王者荣耀 — 元歌 · 当前段位：2300 分（顶尖玩家）</div>
+						</div>
+						<div style="margin-left:auto;text-align:right;max-width:420px;">
+							<p class="game-copy">我对英雄机制、有利对线、节奏掌控与团战站位有深刻理解。擅长用数据驱动的决策在高压局中取得优势。</p>
+							<div class="taunt" id="taunt">提示：准备迎接我的连胜吧！</div>
+						</div>
+					</div>
+				</section>
+
+				<section id="future" class="card future">
+					<h2>未来计划 · Future Plans</h2>
+					<p class="game-copy">正在策划一系列 Douyin 创新项目：使用 AI 视频生成与自动化后期，结合材料实验与科学传播，打造高频互动的科研科普内容。</p>
+					<div class="plan" style="margin-top:12px">
+						<a class="btn" id="planBtn">查看计划亮点</a>
+						<div style="flex:1"></div>
+					</div>
+				</section>
+
+			</main>
+
+			<footer>© 2026 蒋涛明 · 材料科学与创新 · 喜欢把想法变成作品</footer>
+		</div>
+
+		<script>
+			// simple reveal on scroll
+			const cards = document.querySelectorAll('.card');
+			const io = new IntersectionObserver((entries)=>{
+				entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('show') })
+			},{threshold:0.12});
+			cards.forEach(c=>io.observe(c));
+
+			// animate progress bars
+			function animateProgress(){
+				document.querySelectorAll('.progress').forEach(p=>{
+					const i = p.querySelector('i');
+					const t = Number(p.dataset.target||70);
+					setTimeout(()=>{ i.style.width = t + '%'; }, 400);
+				})
+			}
+			animateProgress();
+
+			// mmr counter
+			function animateCounter(id, to, duration=1200){
+				const el = document.getElementById(id); let start=0; const step = Math.max(1, Math.floor(to/(duration/30)));
+				const iv = setInterval(()=>{ start += step; if(start>=to){ el.textContent = to; clearInterval(iv)} else el.textContent = start },30);
+			}
+			animateCounter('mmr',2300,1000);
+
+			// taunt rotation when interacting (funny roasts on wrong guess prompt idea)
+			const taunts = [
+				'你这是在跟手柄做斗争吗？',
+				'再不稳点就被我带飞了。',
+				'瞄得跟盲弹一样，训练手感吧。',
+				'你的走位让我想起物理中的弹道偏差。',
+				'别急，失败是成功之母（不过你可以少失败点）。'
+			];
+			const tauntEl = document.getElementById('taunt');
+			let ti = 0;
+			setInterval(()=>{ tauntEl.textContent = taunts[ti%taunts.length]; ti++ },4200);
+
+			// plan modal (simple)
+			const planBtn = document.getElementById('planBtn');
+			planBtn.addEventListener('click', ()=>{
+				alert('Douyin AI 视频计划\n- 利用生成模型自动生成脚本与分镜\n- 使用合成视频与真实素材混剪\n- 自动字幕与数据可视化，提升传播效率')
+			})
+
+			// graceful: allow opening locally
+			if(location.protocol.startsWith('file')){
+				console.log('本地文件模式：直接在浏览器打开即可查看动画与交互。');
+			}
+		</script>
+	</body>
+</html>
+
